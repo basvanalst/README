@@ -337,6 +337,7 @@ next.onclick=advance;
 form.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(e.target.type!=='search')advance()}});
 function advance(){if(busy||!valid())return;
  if(steps[i].querySelector('[name="00_heeft_hond"][value="Nee"]:checked'))return finish('Bedankt!','Deze vragenlijst is voor mensen met een hond. Ken je iemand met een hond? Stuur de link gerust door.',true);
+ if(steps[i].querySelector('[name="00_heeft_hond"][value="Ja, er is een hond in mijn gezin"]:checked'))return finish('Sorry!','Je kunt deze vragenlijst niet invullen. Die is alleen voor mensen die zelf het voer voor hun hond betalen. Ken je iemand die dat doet? Stuur de link gerust door.',true);
  if(i<steps.length-1)return go(1);
  form.querySelectorAll('[data-multi]').forEach(function(q){form.querySelector('input[type=hidden][name="'+q.dataset.multi+'"]').value=checked(q.dataset.multi).join(' | ')});
  bewaarRassen();var gegevens=new URLSearchParams(new FormData(form));gegevens.delete('ras_keuze');gegevens.delete('ras_extra');
